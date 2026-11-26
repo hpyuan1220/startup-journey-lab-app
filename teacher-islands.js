@@ -8,7 +8,7 @@ if(dashboard){
 const el=(tag,text,parent,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;parent.append(e);return e;};
 const root=document.createElement('section');root.id='teacher-islands';root.className='tw4';
 const anchor=document.getElementById('teacher-team')||dashboard.querySelector('.statusbar')||dashboard;anchor.after(root);
-el('h2','Week 9 群島尋寶：誰開了哪些箱（11/27 起）',root);
+el('h2','Week 9 群島尋寶：誰開了哪些箱（11/27 起）',root);{const p=el('p','',root,'w4-hint');p.append('老師備課：');const a=el('a','群島 15 家公司講師手冊 PDF（18 頁，每家 12 分鐘講法）',p);a.href='materials/群島15家公司_講師手冊.pdf?v=20261127';a.target='_blank';a.rel='noopener';}
 el('p','上課前看三件事：① 還沒登入過 app 的人（名單有、沒任何作業）② 登入了但沒組的人 ③ 哪一組三個方向沒認滿。下面每人一列：方向、候選、開過的箱與分數、第三題貼的網址、探索站／找碴、估價。分數只是紀錄，不進成績。',root);
 const status=el('p','',root);status.setAttribute('role','status');
 const bar=el('div','',root,'w4-row');
