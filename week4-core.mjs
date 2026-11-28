@@ -108,12 +108,16 @@ export function stampLabel(iso){
  for(const [week,date] of CLASS_SCHEDULE.days){const [a,b]=classWindow(date);if(t>=a&&t<=b)return {kind:'in',week};}
  return {kind:'after'};
 }
-/** 出席：該週的 q1、q2 都在那一週的上課時段內存檔 */
+// 補答日（老師 11/28 定）：Week 9 上課忘了讓學生答，兩題延到 12/4 課中補答也算 Week 9 出席（12/4 當天 Week 9＋Week 10 共四題）。
+export const MAKEUP_DAYS={9:['2026-12-04']};
+export const attendanceDates=week=>[classDate(week),...(MAKEUP_DAYS[Number(week)]||[])].filter(Boolean);
+/** 出席：該週的 q1、q2 都在那一週的上課時段內存檔（有補答日的週：都落在上課日或補答日任一時段內也算） */
 export function attendance(stamps,week,keys=['q1','q2']){
  // 用「那一週的上課日」判斷（同一天可以有兩週：11/6＝Week 5＋Week 6，各算各的）。題數不固定的週傳 questionKeys(q)。
- const date=classDate(week);if(!date)return false;const [a,b]=classWindow(date);
- return keys.length>0&&keys.every(k=>{const t=Date.parse(stamps?.[k]||'');return t>=a&&t<=b;});
+ const wins=attendanceDates(week).map(classWindow);if(!wins.length)return false;
+ return keys.length>0&&keys.every(k=>{const t=Date.parse(stamps?.[k]||'');return wins.some(([a,b])=>t>=a&&t<=b);});
 }
+export const attendanceLabel=week=>attendanceDates(week).map(d=>d.slice(5).replace('-','/')).join(' 或 ');
 export const labelText=iso=>{const l=stampLabel(iso);return l?(l.kind==='in'?'課中':'課後'):'';};
 
 // ---- 課堂兩題：老師可改；留白用預設，再留白用通用題 ----

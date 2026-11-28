@@ -40,3 +40,16 @@ test('Edge：老師存第 3 題 → 學生 classq_load 看到三題；class_q_ai
  // 全清 → 刪列
  await h.call({action:'teacher_week_questions',class_id:'class-a',week:9,questions:{}},'teacher-token');assert.equal(h.tables.week_questions.length,0);
 });
+
+test('Week 9 補答日：12/4 課中答完也算 Week 9 出席；課後不算', async()=>{
+ const {attendance,attendanceLabel,MAKEUP_DAYS}=await import('../week4-core.mjs');
+ const d1127='2026-11-27T14:00:00+08:00',d1204='2026-12-04T15:30:00+08:00',late='2026-12-04T18:00:00+08:00';
+ assert.deepEqual(MAKEUP_DAYS,{9:['2026-12-04']});
+ assert.equal(attendance({q1:d1127,q2:d1127},9),true);
+ assert.equal(attendance({q1:d1204,q2:d1204},9),true,'12/4 課中補答');
+ assert.equal(attendance({q1:d1127,q2:d1204},9),true,'一題 11/27、一題 12/4');
+ assert.equal(attendance({q1:d1204,q2:late},9),false);
+ assert.equal(attendance({q1:d1204,q2:d1204},10),true,'Week 10 自己的兩題照常');
+ assert.equal(attendance({q1:d1127,q2:d1127},10),false,'Week 10 不會反過來吃 11/27');
+ assert.equal(attendanceLabel(9),'11/27 或 12/04');assert.equal(attendanceLabel(10),'12/04');
+});

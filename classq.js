@@ -1,4 +1,4 @@
-import {CLASSQ_WEEKS,emptyClassQ,normalizeClassQ,labelText,classDate,CLASS_SCHEDULE,WRITE_OPEN_LABEL,CLASS_Q_AI_LIMIT,QKEYS,questionKeys} from './week4-core.mjs?v=20261113-nq';
+import {CLASSQ_WEEKS,emptyClassQ,normalizeClassQ,labelText,classDate,attendanceLabel,CLASS_SCHEDULE,WRITE_OPEN_LABEL,CLASS_Q_AI_LIMIT,QKEYS,questionKeys} from './week4-core.mjs?v=20261128-mk';
 import {buildPrompt5} from './week5-core.mjs?v=20261104-rb';
 import {showRelogin} from './relogin.mjs?v=20261106-ms';
 // 只有課堂題的週（Week 6 起）：一頁只有 2–5 題＋AI 評語（題數看 questions 有幾題；Q1、Q2 一定有）。跟 Week 4／5 的課堂兩題同一套規則：
@@ -90,7 +90,7 @@ async function save(auto){
  finally{saving=false;}
 }
 async function load(){
- const date=classDate(week);rule.textContent=`上課日 ${date?date.slice(5).replace('-','/'):''} ${CLASS_SCHEDULE.start}–${CLASS_SCHEDULE.end} 內兩題都存檔＝Week ${week} 出席。`;
+ const date=classDate(week);rule.textContent=`上課日 ${attendanceLabel(week)} ${CLASS_SCHEDULE.start}–${CLASS_SCHEDULE.end} 內兩題都存檔＝Week ${week} 出席。`;
  quizWhen.textContent=`上課日 ${CLASS_SCHEDULE.start}–${CLASS_SCHEDULE.end} 內答完＝出席`;
  if(!session?.token){msg.textContent='';page.hidden=true;el('h2','先進入你的班級',root);el('p','用學號和班級邀請碼進入後，就可以答課堂兩題。',root);const a=el('a','前往學生入口 →',root,'primary-link');a.href=`index.html?return=week${week}#student`;return;}
  try{
