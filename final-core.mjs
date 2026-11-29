@@ -16,6 +16,10 @@ export const C_MAX=30;
 export const PERSONAL_ITEMS=[['開 ≥2 箱',5],['推薦 1 家給組',5],['理由卡完成（3 來源＋一句話）',5],['Week 9＋10 課堂兩題',5]];
 export const FINAL_PAGE_TITLES=['這家公司一句話','錢流與收費、以前誰在做','為什麼是現在','為什麼不是另外兩家','風險與反方最狠的一刀','台灣同層／我們學到什麼'];
 export const teamKey=code=>'TEAM'+String(code||'').toUpperCase();
+// 上台場次：依組碼排序，前一半（無條件進位）12/11 Week 11、後一半 12/18 Week 12（老師 11/29 定：評分表要標示每組哪一場）。
+export const STAGES={11:{week:11,date:'12/11',label:'12/11 第一場'},12:{week:12,date:'12/18',label:'12/18 第二場'}};
+export function stageOf(index,total){const half=Math.ceil(Number(total)/2);return index<half?STAGES[11]:STAGES[12];}
+export function stageMap(teams){const sorted=[...teams].sort((a,b)=>String(a.code).localeCompare(String(b.code)));const m=new Map();sorted.forEach((t,i)=>m.set(t.code,stageOf(i,sorted.length)));return m;}
 const scF=v=>[0,5,10].includes(Number(v))&&v!==''?Number(v):null;
 export function parseGroup(note){const out={g:Array(GROUP_ITEMS.length).fill(null),pdf:false};const s=String(note||'').trim();if(!/^FG1\|/.test(s))return out;
  for(const part of s.split('|').slice(1)){const [k,v]=part.split('=');if(k==='g')(v||'').split(',').slice(0,GROUP_ITEMS.length).forEach((x,i)=>{out.g[i]=scF(x);});if(k==='pdf')out.pdf=v==='1';}return out;}
