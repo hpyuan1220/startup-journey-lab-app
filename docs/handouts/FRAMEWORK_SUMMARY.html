@@ -1,0 +1,226 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>研究一家 AI 新創的完整框架：Week 1–10 理論總整理</title>
+<style>
+@page{size:A4;margin:11mm 12mm 14mm}*{box-sizing:border-box}body{font-family:"Noto Sans CJK TC",sans-serif;color:#1c2427;font-size:9.6pt;line-height:1.45;margin:0}
+.pb{page-break-before:always}.eye{font-size:7.8pt;letter-spacing:.06em;color:#5d6b6f;margin:0}h1{font-size:16pt;margin:0 0 3px;color:#1f4e63}h2{font-size:11.5pt;color:#1f4e63;margin:9px 0 4px;border-bottom:2px solid #1f4e63;padding-bottom:1px}h3{font-size:9.8pt;margin:7px 0 2px;color:#1f4e63}
+p{margin:2px 0}.one{font-size:10.4pt;color:#2d3a3f;margin:2px 0 6px;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:8.7pt;margin:3px 0}td,th{border:1px solid #c9d3d6;padding:2px 4px;vertical-align:top;text-align:left}th{background:#eef3f5}
+.k th:first-child,.k td:first-child{width:14%;font-weight:600;color:#1f4e63}
+.note{background:#fff6e5;border-left:3px solid #e2a23b;padding:4px 7px;margin:6px 0}.rule{background:#eef3f5;border-left:3px solid #1f4e63;padding:4px 7px;margin:6px 0}
+ol,ul{margin:1px 0 0 17px;padding:0}li{margin:0 0 1px}.src{font-size:7.6pt;color:#5d6b6f;margin-top:4px}.foot{font-size:7.4pt;color:#5d6b6f;text-align:right;margin-top:6px}
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:6px 0}.flow div{border:1px solid #c9d3d6;border-radius:4px;padding:4px 5px;font-size:8.2pt}.flow b{display:block;color:#1f4e63;font-size:8.8pt}
+</style></head><body>
+
+<section>
+<p class="eye">STARTUP JOURNEY LAB ｜ WEEK 1–10 ｜ 理論總整理</p>
+<h1>研究一家 AI 新創的完整框架</h1>
+<p class="one">十週講過的每一套理論，排成一條從「找題」到「上台」的路：三把尺、五問、七格卡、Thiel 七問、Helmer 七力、反方三刀——它們不是分開的，是同一件事的六個檢查點。</p>
+
+<h2>一張圖：六個檢查點，一家公司從頭查到尾</h2>
+<div class="flow">
+<div><b>① 找題</b>Week 1–3<br>個人痛 → 具體 → 去問人<br>YC 選題九提醒、Mom Test、Bhidé、Blank</div>
+<div><b>② 看產業</b>Week 4<br>把痛翻到業者那一面<br>Porter、六條路徑、三角驗證、五層來源</div>
+<div><b>③ 比機會</b>Week 5<br>五問 0／1／2、反方三回合<br>Blank、Gurley、Sequoia、Christensen、Aulet</div>
+<div><b>④ 看地圖</b>Week 6、8<br>四層、十島、三個方向<br>五大底層功能、老闆四問、三個企管問題</div>
+<div><b>⑤ 看一家公司</b>Week 9<br>三把尺、七格卡、Thiel 七問、轉折<br>估價題、理由卡一句話</div>
+<div><b>⑥ 比三家選一家</b>Week 10<br>五問公司版、Helmer 七力、反方三刀<br>期末六頁</div>
+</div>
+<p>每一個檢查點都用同一把尺：<b>2 分＝有名字、有數字、說得出為什麼；0 分＝形容詞。</b>這條規則從 Week 5 五問用到期末六頁，沒有變過。</p>
+
+<h2>怎麼讀這本</h2>
+<table class="k"><tr><th>你在做什麼</th><td>看哪一節</td></tr>
+<tr><td>期末要研究一家公司，想一次看懂老師要什麼</td><td>第六節「一頁檢查清單」直接用；不懂的格子回頭查該節</td></tr>
+<tr><td>開箱時七格卡某一格不知道怎麼填</td><td>第四節（三把尺、七格卡、Thiel 七問對照）</td></tr>
+<tr><td>12/4 比較表打分、反方那一刀</td><td>第五節（五問公司版、七力、三刀）</td></tr>
+<tr><td>想知道這套方法從哪來、以後自己創業能不能用</td><td>第一到三節＋第七節出處表</td></tr></table>
+<div class="rule"><b>一句話記住整套方法：</b>先找一個有人正在付錢的痛（①②③），再找一家騎在轉折上、靠它賺錢的公司（④⑤），最後問它三年後還留不留得住客戶（⑥）。</div>
+</section>
+
+<section class="pb">
+<h2>第一節　檢查點 ①：找題——為什麼從自己的痛開始、為什麼先去問人（Week 1–3）</h2>
+<p>這三週沒有公司、沒有數字，只有「你看到什麼」。但它決定了後面每一步的材料品質：Week 4 的產業線、Week 5 的機會、期末的「台灣同層」，都回到你 Week 1 記的那句原話。</p>
+<h3>1.1 題目從哪裡來：三個依據</h3>
+<table class="k"><tr><th>理論</th><th>一句話</th><th>在課程裡的樣子</th></tr>
+<tr><td>Paul Graham「點子是注意到的」</td><td>找點子的方法不是坐下來想點子；最好的題目從自己的經驗長出來。</td><td>Week 1 起點卡：記原句、時間、地點，不記想法。</td></tr>
+<tr><td>Bhidé（1994）：七成來自親身經驗</td><td>訪談 Inc. 500 的 100 位創辦人，約七成點子來自前一份工作碰到的問題；系統性研究只有個位數。</td><td>Week 4 課堂第一題；打工、排隊、交班就是你的「前一份工作」。</td></tr>
+<tr><td>Shane：知識走廊</td><td>同一項 MIT 專利，八個團隊看到八種機會——先備知識決定你看得見什麼。</td><td>為什麼 Week 4 要你選「自己熟的那一行」，不選最紅的。</td></tr></table>
+<h3>1.2 YC 選題九提醒（Jared Friedman, How to Get and Evaluate Startup Ideas）</h3>
+<p>① 從熟悉領域與真實問題找起　② 避免先愛上解法（拿掉 App 名稱，阻礙還能說清楚嗎）　③ 檢查團隊與問題的適配　④ 看既有替代方式——使用者為何仍採用、代價是什麼　⑤ 不等完美題目，先選能拿到證據的方向　⑥ 小心焦油坑題目（看起來好做、其實做不完）　⑦ 看起來不好、其實好的題目　⑧ 評估題目的問題清單　⑨ 找題目的七個方法。</p>
+<p>到了 Week 9 你會發現：④「既有替代方式」就是三把尺的「取代誰」；③「團隊適配」就是 Thiel 第四問「團隊」。同一個問題，從自己的題目問到別人的公司。</p>
+<h3>1.3 先弄具體、先去問人：Week 2–3 的四個依據</h3>
+<table class="k"><tr><th>理論</th><th>一句話</th><th>規則</th></tr>
+<tr><td>Steve Blank：大樓裡沒有事實</td><td>Customer Development 第一條：顧客探索、顧客驗證都在大樓外面。</td><td>Week 3 每人三次真實訪談。</td></tr>
+<tr><td>Eric Ries：先驗證問題</td><td>新創最大的風險不是做不出來，是做出來沒人要；用實證衡量進展。</td><td>Week 2 痛點卡要寫「假設與可能的反例」。</td></tr>
+<tr><td>Christensen：JTBD</td><td>顧客是「雇用」產品來完成一件事；奶昔的競爭對手是香蕉和貝果。</td><td>替代方式不限同業——Week 4 六條路徑的「替代產業」。</td></tr>
+<tr><td>Fitzpatrick：The Mom Test</td><td>問過去的具體事，不問未來的意見；「你會不會用？」沒有人會說不會。</td><td>Week 3 訪談卡：原話欄只能寫對方說的；追問「那後來呢？」。</td></tr></table>
+<h3>1.4 YC 訪談七提醒（Gustaf Alströmer, How To Talk To Users）</h3>
+<p>① 持續跟使用者談　② 走出自己的圈子　③ 聽八成、講兩成　④ 問過去，不問未來　⑤ 訪談後整理，再做 MVP　⑥ 用原型做訪談　⑦ 讓早期使用者留在身邊。每次訪談帶回三樣東西：一句原話、一個數字（頻率或損失）、一個意外或反例。</p>
+<div class="note"><b>這一節到期末怎麼用：</b>期末第 6 頁「台灣同層」要你查台灣有沒有同一層的業者——最好的證據仍然是「去問一個真的在這一行的人」（Blank）。Week 3 練的訪談，期末可以再用一次。</div>
+</section>
+
+<section class="pb">
+<h2>第二節　檢查點 ②：看產業——把一個痛翻到業者那一面（Week 4）</h2>
+<p>你手上的痛在使用者那一面；<b>有人付錢的痛通常在業者那一面</b>。Week 4 做的事只有一件：同一件事翻過去看，找到誰在為它花錢。</p>
+<h3>2.1 把一個痛展開成一張產業地圖：四個現成框架</h3>
+<table class="k"><tr><th>框架</th><th>問什麼</th><th>在課程裡的用法</th></tr>
+<tr><td>Porter 五力與價值鏈</td><td>這個痛沿路經過誰？誰供貨、誰競爭、誰替代、誰付錢。</td><td>卡 1「這一行的錢流與困難」。</td></tr>
+<tr><td>Kim &amp; Mauborgne 六條路徑</td><td>替代產業、策略群、買方鏈、互補品、功能／情感、時間趨勢。</td><td>走完六條得到六個它可能屬於的產業——「選一條產業線」的來源。</td></tr>
+<tr><td>Osterwalder 環境四區</td><td>市場力、產業力、趨勢、總體經濟用桌面研究填；顧客的痛只能來自觀察與訪談。</td><td>卡 2 NotebookLM 查證的六題階梯：從大到小、從現況到變化。</td></tr>
+<tr><td>Aulet 灘頭市場</td><td>列出所有有這個痛的族群，選一個小而贏得了的區隔。</td><td>卡 3 的「第一個付錢的人」；Week 5 問 5；Thiel 第三問「壟斷」。</td></tr></table>
+<h3>2.2 六條路徑：用「排隊買餐」走一次</h3>
+<p>替代產業（不來這裡吃的人去了哪裡→便利商店、外送、自己帶）／策略群（同一行誰做法不同→連鎖 vs 攤商 vs 團膳）／買方鏈（買的、用的、影響的各是誰→學生用、家長給錢、學校招商）／互補品（前後還需要什麼→點餐系統、取餐櫃、外送）／功能／情感（吃飽 vs 跟朋友一起吃）／時間趨勢（三年來什麼變了→缺工、外送普及、AI 點餐）。</p>
+<h3>2.3 研究怎麼做：兩個以上來源才算成立</h3>
+<table class="k"><tr><th>規則</th><th>內容</th></tr>
+<tr><td>Denzin 三角驗證</td><td>同一件事用兩個以上來源交叉檢驗：訪談、公開資料、直接觀察三者之二。</td></tr>
+<tr><td>AI 說的不算來源</td><td>AI 幫你找到的來源才算；有數字就寫（來源：XX）或標「估計」。發散用 Gemini／GPT（快、廣、會編數字，卡 1、卡 3），收斂用 NotebookLM（只根據你餵的來源回答、每句有引用，卡 2）。</td></tr>
+<tr><td>來源五層，每層至少一個</td><td>1 政府統計、公會報告（最可信）　2 產業研究報告（看出資者）　3 近一年新聞（看它引用了誰）　4 業者訪談影片、Podcast（原話、樣本小）　5 論壇抱怨文（可信度低，痛最真實）。1、2 層講多大往哪走；3 層講最近什麼變了；4、5 層講老闆和客人自己怎麼說。</td></tr>
+<tr><td>數字標籤</td><td>〔實證〕官網、年報、政府統計可直接引；〔據報〕媒體報導，寫「據 XX 報導」；〔估計〕分析機構或你的估算；〔推論〕講義或你的推論；〔待查〕沒找到，期末要補。期末每個數字都要有一個標籤。</td></tr></table>
+<h3>2.4 一個好機會要答得出四個問題（＝五問的前身）</h3>
+<p>① 解誰的哪個困難？（早餐店老闆尖峰漏單，不是「餐飲業數位轉型」）　② 第一個會付錢的人是誰？（三家分店以上的早餐店老闆，不是「所有餐飲業者」）　③ 現在他付錢給誰？（LINE 群免費＋一個接單的工讀生；外送平台抽三成）　④ 為什麼是現在？（缺工、外送普及、AI 語音接單今年變便宜——三者之一要說得出）。</p>
+<div class="note"><b>到了看公司：</b>這四題就是三把尺＋「為什麼是現在」。③「現在他付錢給誰」＝七格卡「以前誰在做」；④＝七格卡「為什麼是現在」。你 Week 4 替自己的題目答的，Week 9 替一家公司再答一次。</div>
+</section>
+
+<section class="pb">
+<h2>第三節　檢查點 ③：比機會——五問、0／1／2、反方三回合（Week 5）</h2>
+<p>三個原則，之後每一週都在用：<b>同一把尺、證據先於意見、故意找人反駁</b>。</p>
+<h3>3.1 五問：每一問從哪裡來，2 分長什麼樣</h3>
+<table><tr><th style="width:17%">問</th><th style="width:38%">理論依據</th><th>0 分／1 分／2 分</th></tr>
+<tr><td>1 有人正在為它花錢嗎？</td><td>Blank 的 earlyvangelist（2005）：有問題、知道自己有問題、正在找解法、已經自己拼湊了臨時解法、有或能拿到預算——五個都符合的人就是第一個會付錢的人。</td><td>0 沒人花錢只是抱怨／1 有人花時間自己拼湊但沒付錢／2 已經有人付錢給某個替代方案（人力、外包、平台）</td></tr>
+<tr><td>2 多久一次、一次損失多少？</td><td>Gurley〈All Markets Are Not Created Equal〉（2012）十個因素之一是頻率；Hale 的 frequent／expensive；Maurya《Running Lean》must-have／nice-to-have。</td><td>0 偶爾發生、說不出數字／1 常發生但損失小或說不清／2 每週以上，一次損失有數字</td></tr>
+<tr><td>3 為什麼是現在？</td><td>Sequoia 商業計畫範本固定一頁 Why now：「大自然討厭真空——為什麼你的解法以前沒人做？」；Andreessen〈The Only Thing That Matters〉：好市場會把產品從新創身上拉出來。</td><td>0 想不出近三年什麼變了／1 有變化但關係弱／2 近三年有明確改變（法規、工具、行為、成本）直接讓它變得可解</td></tr>
+<tr><td>4 為什麼還沒被解好？</td><td>Christensen &amp; Raynor《The Innovator's Solution》兩個立足點：新市場（沒錢沒技能而不消費）、低端（被過度服務的顧客要夠用就好的便宜版）；Graham 的 schlep blindness：沒人做是因為太麻煩，不是沒需求。</td><td>0 已經有人做得不錯／1 有人做但做得差、說不出為什麼／2 沒人做或做不好，而且說得出原因</td></tr>
+<tr><td>5 小團隊進得去嗎？</td><td>Aulet《Disciplined Entrepreneurship》灘頭七問：有錢嗎、接觸得到嗎、非買不可嗎、今天交付得了嗎、競爭根深嗎、能借此進別的區隔嗎、符合團隊嗎；Moore《Crossing the Chasm》：灘頭要大到有意義、小到能領先。</td><td>0 接觸不到或只有大公司／1 接觸得到但不知怎麼賣／2 第一個付錢的人有名字、接觸得到、大公司不會做</td></tr></table>
+<p><b>0 分和 2 分的差別＝形容詞 vs 證據。</b>「開學季訊息太多，包租業者請工讀生專門回 LINE，月薪兩萬（來源：訪談）」是 2 分；「業者很困擾」是 0 分。選非最高分可以，但要說計分表哪一題沒量到。</p>
+<h3>3.2 反方三回合：故意找人反駁（Klein 的 pre-mortem）</h3>
+<p>AI 扮「這一行做了十年、不想多花一毛錢」的老闆，拿著你的五格證據專挑最弱的那一格打。同學會客氣（Mom Test 講的問題），AI 不會。規則只有一條：回不出來就老實寫「這一題我沒證據」；輸一回合不扣分，用形容詞硬撐才會。</p>
+<table><tr><th>老闆說</th><th>形容詞回法（會輸）</th><th>證據回法（會贏）</th></tr>
+<tr><td>「我用 LINE 群就好了，不花錢。」</td><td>「我們的系統更方便、更智慧。」</td><td>「你上個月漏單 12 筆，每筆平均 350 元（來源：訪談）。LINE 是免費，漏單不是。」</td></tr>
+<tr><td>「這個以前就有人做過，倒了。」</td><td>「我們做得更好。」</td><td>「那家是 2019 年，當時沒有 LINE 官方帳號 API，也沒有租賃專法；現在兩個都有（問 3）。」</td></tr>
+<tr><td>「大公司也在做啊。」</td><td>「我們比較便宜。」</td><td>「591 做的是刊登，不做配對；他們的客戶是房東不是包租業者（問 5）。」</td></tr></table>
+<h3>3.3 一頁六段（期中）：每段一句主張、一個證據、一個理論名</h3>
+<p>① 機會一句話＋誰在花錢（Blank）　② 多久一次、損失多少（Hale）　③ 為什麼是現在（Sequoia）　④ 為什麼還沒被解好（Christensen）　⑤ 第一個付錢的人（Aulet）　⑥ 反方說了什麼、我怎麼回、輸在哪。<b>期末六頁就是這六段的公司版。</b></p>
+<p class="src">延伸：Sahlman, “How to Write a Great Business Plan,” HBR 1997（人、機會、環境、風險與報酬）；Mullins, The New Business Road Test（2003）七領域；Osterwalder, “7 Questions to Assess Your Business Model Design”（2011）。</p>
+</section>
+
+<section class="pb">
+<h2>第四節　檢查點 ④：看地圖——四層、十島、三個方向（Week 6、8）</h2>
+<h3>4.1 四層比喻（Week 6）：錢先流到最底層，小團隊的機會在最上層</h3>
+<p>發電廠＝算力（機房）→ 引擎＝基礎模型（少數幾家做得起）→ 零件與道路＝基礎設施（資料、agent 工具）→ 汽車＝應用（真正交到使用者手上的服務）。越底層單筆投資越大、家數越少；越往上單筆越小、家數越多。小團隊用現成的引擎和零件，把 AI 做成某一行的服務。課程 app 本身就是一台小汽車：資料在 Supabase（零件）、評語用現成大模型（引擎）、模型跑在機房（發電廠）。</p>
+<h3>4.2 三個方向（Week 8）＝群島的三大區＝期末一組三個人的分工</h3>
+<table class="k"><tr><th>方向</th><th>做什麼</th><th>賣給誰、怎麼收錢</th><th>群島裡的島</th></tr>
+<tr><td>一 賣鏟子<br>Agent 經濟基礎設施</td><td>讓別人的 Agent 能接、能管、能付錢：五大底層功能——工具串接協定（萬用插座，MCP）、記憶與資料管線、身分與授權（門禁卡、Human-in-the-loop）、評測與監控（食安探針）、Agent 之間的付款與結算（限額信用卡）。</td><td>做 Agent 的公司、不敢放權的企業；按授權、按呼叫、按用量。</td><td>島 1 插座與流程（Ampersand、n8n）、島 2 授權與監控（Arcade、Baselayer）、島 3 Agent 結算（Natural）</td></tr>
+<tr><td>二 賣結果<br>AI 原生服務</td><td>把一件工作「做完」，不是賣工具：記帳做完、客服接完、文件寫完。</td><td>搶的是人力預算，不是軟體預算；按件、按結果、按月包辦。</td><td>島 4 AI 寫程式（Lovable）、島 5 餐飲零售（Owner、Palona）、島 6 客服訊息（Gorgias、Respond.io）、島 7 財務後台（Clark）</td></tr>
+<tr><td>三 進現場<br>AI 進入實體世界</td><td>感測器進、判斷、派工出：聲音、照片、感測器 → AI 判斷 → 調度人或機器。</td><td>物流、長照、機器人公司；每趟抽成、按床位、按台數。</td><td>島 8 物流派工（HappyRobot、Cargofy）、島 9 長照現場（Sage）、島 10 機器人（Alloy Robotics）</td></tr></table>
+<h3>4.3 算術題：為什麼創投瘋狂投方向二</h3>
+<p>小公司記帳：買會計軟體 3,000 元／月（軟體預算）；請記帳或外包 35,000 元／月（人力預算）；AI 公司把帳做完收 15,000 元——老闆省一半以上，AI 公司營收是賣軟體的 5 倍。<b>這就是估價題的來源（第四節 4.6）：AI 公司收的錢落在軟體價與人力價之間。</b>挑題訣竅：找重複、規則明確、錯了可以補救的工作。</p>
+<h3>4.4 老闆導入前一定問的四個問題（＝七格卡「風險」格的來源）</h3>
+<p>① 它會不會做錯？（幻覺、多步驟錯誤累積→要監控、高風險步驟留人按確認）　② 它真的比較便宜嗎？（每呼叫一次工具都要錢，跑 200 步的 Agent 可能比工讀生貴→先算單件成本）　③ 出事誰負責？（法律上還是公司負責→授權範圍要寫清楚）　④ 資料準備好了嗎？（多數公司卡在這：資料散在 LINE、紙本、Excel）。</p>
+<h3>4.5 分析任何情境的三個企管問題</h3>
+<p>① AI 的手腳是什麼？（接收什麼資料、呼叫什麼工具、調度誰）　② 人類退居哪裡？（原本的人不用做什麼了；哪個高風險環節還要人按確認）　③ 怎麼收錢／省錢？（賣插座＝方向一；按件包結果＝方向二；軟硬整合派工＝方向三）。挑第一個題目的四道篩選：痛點夠痛嗎、資料拿得到嗎、錯了可以補救嗎、客戶願意按件付嗎。</p>
+<div class="note"><b>這一節到期末怎麼用：</b>你的組一個產業線、三個方向各一人、各推薦一家公司。期末第 4 頁「為什麼不是另外兩家」比的就是三個方向在同一個產業線上誰更站得住。</div>
+</section>
+
+<section class="pb">
+<h2>第五節　檢查點 ⑤：看一家公司——三把尺、七格卡、Thiel 七問、轉折（Week 9）</h2>
+<h3>5.1 三把尺：先看錢，不先看技術</h3>
+<table><tr><th style="width:14%">尺</th><th style="width:36%">問什麼</th><th>0 分／1 分／2 分</th></tr>
+<tr><td>誰付錢<br>（七格卡第 1 格）</td><td>付錢的是哪一種人或公司？有名字嗎？跟使用者是同一個人嗎？</td><td>0「大家都需要」／1 知道哪一行但說不出誰簽支票／2 說得出職位或公司型態（「一到幾家店的餐廳老闆」）</td></tr>
+<tr><td>怎麼收費<br>（第 2 格＋估價）</td><td>按人頭、按件、按呼叫、按結果？多少？公開還是不公開？</td><td>0 不知道／1 知道方式、金額不公開也沒估／2 知道方式＋金額（不公開的用「人力價 vs 軟體價」估一個區間）</td></tr>
+<tr><td>取代誰<br>（第 3 格）</td><td>以前這筆錢付給誰？人、軟體、還是平台？便宜在哪？</td><td>0「以前沒人做」／1 知道取代什麼、說不出省多少／2 有對象＋有數字（「調度員年薪 5 萬」「外送抽成 15–30%」）</td></tr></table>
+<p><b>三把尺一句話</b>（期末第 1 頁開場）：「Owner 向一到幾家店的美國餐廳老闆收每月 249 到 499 美元，幫他們把原本被外送平台抽走 15–30% 的熟客訂單，拉回自己的網站。」誰付錢、怎麼收、取代誰，一句話三個都有。</p>
+<h3>5.2 七格卡：七格各自對到期末哪一頁</h3>
+<table class="k"><tr><th>格</th><th>讀的時候注意</th><th>期末哪一頁</th></tr>
+<tr><td>1 誰付錢</td><td>付錢的人有沒有名字；使用者和付錢的人是不是同一個。</td><td>第 1 頁 一句話</td></tr>
+<tr><td>2 怎麼收費</td><td>〔實證〕直接引；〔據報〕寫「據 XX 報導」；不公開的寫你的估價與怎麼估。</td><td>第 2 頁 錢流與收費</td></tr>
+<tr><td>3 以前誰在做</td><td>決定它是「取代人」「取代軟體」還是「取代平台」——三種的風險不同（見 5.5）。</td><td>第 2 頁</td></tr>
+<tr><td>4 為什麼是現在</td><td>近三年哪一個改變（模型能講電話了、法規、缺工）讓它變得可做；要能講出是哪一個轉折（5.4）。</td><td>第 3 頁</td></tr>
+<tr><td>5 數字</td><td>募資金額是「有人押注」的證據，不是「賺錢」的證據；兩者要分開講。</td><td>第 3 頁補充</td></tr>
+<tr><td>6 風險</td><td>大廠內建、平台自己做、按件計價旺季變貴——每家都有一刀（第五節的反方三刀）。</td><td>第 5 頁</td></tr>
+<tr><td>7 台灣同層</td><td>全部〔待查〕是故意的：你自己查台灣有沒有同一層的業者、收費差在哪。</td><td>第 6 頁</td></tr></table>
+<h3>5.3 Thiel 七問：三把尺量「今天有沒有錢流」，七問問「三年後還在不在」</h3>
+<table class="k"><tr><th>Thiel 的問題</th><th>白話</th><th>看七格卡哪一格</th></tr>
+<tr><td>① 技術</td><td>比現在的做法好 10 倍，不是好 10%；好 10% 客戶不會換。</td><td>取代誰＋以前誰在做</td></tr>
+<tr><td>② 時機</td><td>為什麼是現在，不是三年前、不是三年後？</td><td>為什麼是現在</td></tr>
+<tr><td>③ 壟斷</td><td>先在一個很小的市場拿到大份額再擴；「全台灣餐飲業」不是小市場。</td><td>誰付錢（要窄）</td></tr>
+<tr><td>④ 團隊</td><td>這群人是不是全世界最適合做這題的少數人？</td><td>卡上沒有：查創辦人背景（About）</td></tr>
+<tr><td>⑤ 通路</td><td>做得出來只是一半，賣得出去才算；它怎麼找到第一個付錢的人？</td><td>怎麼收費＋風險</td></tr>
+<tr><td>⑥ 持久</td><td>10 年後還在嗎？大廠跟進它靠什麼留住客戶？（Week 10 用七力回答）</td><td>風險</td></tr>
+<tr><td>⑦ 秘密</td><td>它看到了什麼別人沒看到、或不相信的事？</td><td>理由卡那一句</td></tr></table>
+<p><b>理由卡一句話：</b>「它贏在〔七問之一〕：〔證據〕。」例：「它贏在持久：客戶的訂單與客人資料都在它這，換掉要重來（來源：七格卡風險格、官網）。」寫「很有用、市場很大、AI 很強」都是 0 分。</p>
+<h3>5.4「為什麼是現在」＝它騎到了一個轉折（Maples《Pattern Breakers》）</h3>
+<p>能長大的新創不是「更好的產品」，是騎在一個剛發生、回不去的轉折上。沒有轉折，大公司用既有資源就能壓掉你；有轉折，大公司反而因為舊生意賺錢而不敢動。2026 年看 AI 新創的三個轉折：① 模型推理成本兩年降百倍；② Agent 從回答變執行（打電話、填表、下單）；③ 企業開始接受「按結果付費」。<b>檢驗題：「這家公司如果 2022 年成立，做得出來嗎？」</b>做得出來＝沒騎到轉折、只是比較努力；做不出來＝有。</p>
+<h3>5.5 取代人、軟體、還是平台：三種風險</h3>
+<p>取代人→大廠加功能或語音 AI 降價；取代軟體→既有軟體商內建；取代平台→平台自己做（Shopify 做客服 AI、外送平台推自有網站）。Week 9 課堂第二題問的就是這個。</p>
+<h3>5.6 估價題：不公開價格的公司怎麼估（value-based pricing 學生版）</h3>
+<p>兩個錨：它取代的人力一年多少錢（上限＝客戶省下的錢）、原本的軟體一年多少錢（下限＝替代方案的成本）；AI 公司收的錢幾乎都落在中間。例：Sage 取代夜班照服員（年薪約 3.8 萬美元〔據報：BLS〕）、原本是呼叫鈴系統（每床每年約 300 美元〔推估〕），一家 60 床機構一年付它多少？落在 1.8 萬–8 萬之間。出處：Nagle &amp; Müller, The Strategy and Tactics of Pricing（2017）。</p>
+</section>
+
+<section class="pb">
+<h2>第六節　檢查點 ⑥：比三家選一家——五問公司版、Helmer 七力、反方三刀、期末六頁（Week 10）</h2>
+<h3>6.1 五問公司版：同一把尺，從「我的痛」換成「這家公司」</h3>
+<table class="k"><tr><th>五問</th><th>公司版問法</th><th>看七格卡哪一格</th></tr>
+<tr><td>1 有人付錢</td><td>客戶數、ARR、有名字的客戶？</td><td>誰付錢＋數字</td></tr>
+<tr><td>2 多久一次、多少</td><td>收費方式＋金額（公開引官網；不公開寫估價）</td><td>怎麼收費＋估價</td></tr>
+<tr><td>3 為什麼是現在</td><td>騎到哪一個轉折？2022 年做得出來嗎？</td><td>為什麼是現在</td></tr>
+<tr><td>4 為什麼還沒被解好</td><td>取代誰、省多少；大廠為什麼沒做（被過度服務／沒人服務）</td><td>以前誰在做＋風險</td></tr>
+<tr><td>5 台灣做得到嗎</td><td>台灣同一層有誰、收費差在哪、法規允不允許</td><td>台灣同層（你們查）</td></tr></table>
+<p>三家並排、每格 0／1／2＋一句證據；研究那家的人打那家的分，另外兩人質疑；總分只是參考。</p>
+<h3>6.2 Helmer 七力：三家都有人付錢時，分高下靠「誰留得住」</h3>
+<p>每一力都要同時滿足兩件事：對手跟進要付出代價（barrier），而且你因此多賺（benefit）。只有一邊的不算力。每家最多勾兩個，沒證據不勾。</p>
+<table class="k"><tr><th>力</th><th>白話：為什麼對手不敢或不能跟</th><th>AI 新創常見的樣子</th><th>跟哪一問連</th></tr>
+<tr><td>① 規模經濟</td><td>你量大、單位成本低，對手要先賠錢才能追。</td><td>自己訓練或微調模型、自建資料標註。</td><td>問 4 反過來：大廠有的就是這一力。</td></tr>
+<tr><td>② 網路效應</td><td>用的人越多對每個人越有用。</td><td>兩邊市場：司機與貨主、餐廳與客人、店家與開發者。</td><td>問 1 之後：付錢的人會不會因為別人也在用而留下？</td></tr>
+<tr><td>③ 反向定位</td><td>你的做法會傷到大廠現在賺錢的生意，所以它明知道也不跟。</td><td>按結果收費打按席位；免抽成打平台抽成。</td><td>反方「大廠會不會做」：做了會砍自己的收入＝這一力。</td></tr>
+<tr><td>④ 轉換成本</td><td>客戶換掉你要重做資料、重訓員工、重接系統。</td><td>歷史訂單、通話紀錄、流程設定都在它那；接進了 ERP／POS。</td><td>問 3 的鏡像：你取代別人容易，別人取代你難嗎？</td></tr>
+<tr><td>⑤ 品牌</td><td>同樣的東西，客戶願意為你的名字多付。</td><td>AI 新創多半還沒有；醫療、金融、法遵的「信任」才開始算。</td><td>看它能不能收得比同業貴而客戶不走。</td></tr>
+<tr><td>⑥ 壟斷資源</td><td>你有別人拿不到的東西：獨家資料、牌照、關鍵的人。</td><td>獨家產業資料、法規牌照、大客戶獨家合約。</td><td>問 3 之後：轉折帶來的資料是它獨有還是大家都有？</td></tr>
+<tr><td>⑦ 流程力</td><td>做事方法磨了很久，對手看得到學不來。</td><td>把某行的工作流拆得比誰都細，模型只是其中一步。</td><td>反方「技術」：價值在流程不在模型，模型被換掉也不怕。</td></tr></table>
+<h3>6.3 2026 共識：護城河不在模型</h3>
+<p>模型是租來的，誰都租得到；今天靠「我的模型比較準」活的公司，半年後優勢就沒了。把「用了 AI」先扣掉，問剩下什麼：<b>資料</b>（工作流會不會累積別人沒有的資料→壟斷資源／轉換成本）、<b>通路</b>（是不是已經接在客戶每天打開的系統裡→轉換成本）、<b>定價</b>（敢不敢按結果收費→反向定位）。三個都沒有的叫「AI 包裝」（AI wrapper）：大廠一加功能就沒了，問 4 和技術那一刀都該 0 分。</p>
+<h3>6.4 反方三刀：選最狠的一刀放第 5 頁，不是全部列出來</h3>
+<table class="k"><tr><th>反方是誰</th><th>會怎麼砍</th><th>用證據回（不用形容詞）</th></tr>
+<tr><td>大廠平台／既有軟體商</td><td>「我加一個功能就把你做掉了。」</td><td>回「大廠為什麼不做」：做了要擔審計責任、客戶是大貨運不會為小公司講電話——Christensen 的「被過度服務／沒人服務」；或 Helmer 的反向定位。</td></tr>
+<tr><td>客戶付錢的那個人</td><td>「旺季變貴」「我的人就會了」「出錯誰負責」</td><td>回「它省的比它收的多」：收費落在軟體價與人力價之間，客戶算得出來（估價題）。</td></tr>
+<tr><td>技術模型公司／成本</td><td>「模型降價，你的毛利沒了」「模型公司直接做」</td><td>回「它賣的不是模型」：賣的是 100% 正確保證、跟 150 家客戶的流程整合；模型降價是成本下降，不是護城河消失（流程力）。</td></tr></table>
+<p>回不出來就老實寫「這一刀我們沒證據」，然後說下一步要查什麼。老實比硬撐分數高。出處：Klein, “Performing a Project Premortem,” HBR 2007；a16z, “The New Business of AI”（2020）：AI 公司毛利 50–60%、護城河比傳統軟體弱。</p>
+<h3>6.5 期末六頁：每一頁用哪一套理論</h3>
+<table class="k"><tr><th>頁</th><th>放什麼</th><th>用的理論</th></tr>
+<tr><td>① 一句話</td><td>誰付錢、買什麼、怎麼收（七格卡 1、2 格）</td><td>三把尺</td></tr>
+<tr><td>② 錢流與收費、以前誰在做</td><td>收費＋數字或估價；取代誰、省多少（2、3 格）</td><td>三把尺、估價題、Thiel 技術（10 倍）</td></tr>
+<tr><td>③ 為什麼是現在</td><td>哪一個轉折＋募資／客戶數當「有人押注」（4、5 格）</td><td>Sequoia Why now、Maples 轉折、Thiel 時機</td></tr>
+<tr><td>④ 為什麼不是另外兩家</td><td>比較表三家並排；各講 30 秒自己那家輸在哪一問</td><td>五問公司版、Helmer 七力</td></tr>
+<tr><td>⑤ 風險與反方最狠的一刀</td><td>三刀選一＋回法，或老實說沒證據（6 格）</td><td>反方三刀、Klein pre-mortem、Thiel 持久</td></tr>
+<tr><td>⑥ 台灣同層／學到什麼</td><td>台灣有沒有同一層業者、收費差在哪（7 格）</td><td>五問第 5、Aulet 灘頭、Week 3 訪談</td></tr></table>
+</section>
+
+<section class="pb">
+<h2>第七節　一頁檢查清單：研究任何一家新 AI 新創</h2>
+<p>不只群島那 15 家——以後你自己看到一家 AI 新創，照這張表問一遍。每題答到「有名字、有數字、說得出為什麼」才打勾。</p>
+<table><tr><th style="width:5%">#</th><th style="width:26%">問</th><th style="width:40%">答到什麼才算 2 分</th><th>理論</th></tr>
+<tr><td>1</td><td>誰付錢？跟使用者是同一個人嗎？</td><td>職位或公司型態有名字；窄到「一家公司吃得下」</td><td>三把尺、Thiel 壟斷、Aulet 灘頭</td></tr>
+<tr><td>2</td><td>怎麼收費？多少？</td><td>方式＋金額；不公開就用人力價／軟體價估區間</td><td>三把尺、估價題（Nagle）</td></tr>
+<tr><td>3</td><td>以前這筆錢付給誰？省多少？</td><td>人／軟體／平台之一＋數字；是 10 倍差距不是 10%</td><td>三把尺、Thiel 技術、Christensen JTBD</td></tr>
+<tr><td>4</td><td>為什麼是現在？</td><td>說得出是哪一個轉折；2022 年做不出來</td><td>Sequoia Why now、Maples 轉折、Thiel 時機</td></tr>
+<tr><td>5</td><td>有人正在付錢的證據？</td><td>客戶數、ARR、有名字的客戶；募資分開講（押注≠賺錢）</td><td>Blank earlyvangelist、五問 1</td></tr>
+<tr><td>6</td><td>多久一次、一次多少？</td><td>頻率＋單次損失或單件價格有數字</td><td>Gurley／Hale、五問 2</td></tr>
+<tr><td>7</td><td>為什麼大廠還沒做好？</td><td>被過度服務／沒人服務／太麻煩，說得出原因</td><td>Christensen、Graham schlep、五問 4</td></tr>
+<tr><td>8</td><td>它靠什麼留住客戶？</td><td>七力勾最多兩個，每個一句證據（barrier＋benefit）</td><td>Helmer 七力、Thiel 持久</td></tr>
+<tr><td>9</td><td>扣掉「用了 AI」剩什麼？</td><td>資料、通路、定價三者至少一個；否則是 AI 包裝</td><td>護城河不在模型（a16z／Sequoia）</td></tr>
+<tr><td>10</td><td>反方最狠的一刀是哪一種？怎麼回？</td><td>大廠／客戶／技術選一；用證據回或老實說沒證據</td><td>反方三刀、Klein pre-mortem</td></tr>
+<tr><td>11</td><td>它看到了什麼別人不信的事？</td><td>理由卡一句：「它贏在〔七問之一〕：〔證據〕」</td><td>Thiel 秘密</td></tr>
+<tr><td>12</td><td>台灣同一層有誰？差在哪？</td><td>兩家、收費方式、法規；最好問過一個真的在這一行的人</td><td>五問 5、Blank、Week 3 訪談</td></tr>
+<tr><td>13</td><td>每個數字有標籤和來源嗎？</td><td>〔實證／據報／估計／推論／待查〕；兩個以上來源；AI 說的不算</td><td>Denzin 三角驗證、五層來源</td></tr></table>
+<div class="rule"><b>老師看什麼（寫在這裡不會變）：</b>每個數字有沒有標籤與來源；第 4 頁有沒有用同一把尺比三家；第 5 頁有沒有老實；每人至少講 2 頁。不看投影片美不美、不看公司紅不紅。</div>
+
+<h2>第八節　理論出處一覽（按課程出現順序）</h2>
+<table><tr><th style="width:9%">週</th><th style="width:30%">理論／作者</th><th>出處</th></tr>
+<tr><td>1–2</td><td>YC 選題九提醒（Jared Friedman）</td><td>How to Get and Evaluate Startup Ideas, YC Startup School 2022（意譯）</td></tr>
+<tr><td>2–3</td><td>The Mom Test（Rob Fitzpatrick）；YC 訪談七提醒（Gustaf Alströmer）</td><td>The Mom Test（2013）；How To Talk To Users, YC Startup School</td></tr>
+<tr><td>4</td><td>Paul Graham、Bhidé、Scott Shane；Blank、Ries、Christensen JTBD</td><td>Graham, “How to Get Startup Ideas”（2012）；Bhidé, “How Entrepreneurs Craft Strategies That Work,” HBR 1994；Shane, “Prior Knowledge and the Discovery of Entrepreneurial Opportunities”（2000）；Blank, The Four Steps to the Epiphany（2005）；Ries, The Lean Startup（2011）；Christensen, Competing Against Luck（2016）</td></tr>
+<tr><td>4</td><td>Porter；Kim &amp; Mauborgne 六條路徑；Osterwalder 環境四區；Aulet 灘頭；Denzin 三角驗證</td><td>Porter, Competitive Strategy（1980）；Blue Ocean Strategy（2005）；Business Model Generation（2010）；Disciplined Entrepreneurship（2013）；Denzin, The Research Act（1978）</td></tr>
+<tr><td>5</td><td>五問：Blank earlyvangelist、Gurley、Hale、Maurya、Sequoia Why now、Andreessen、Christensen &amp; Raynor、Graham schlep blindness、Aulet、Moore；Klein pre-mortem</td><td>Gurley, “All Markets Are Not Created Equal”（2012）；Hale, “How to Evaluate Startup Ideas,” YC 2019；Maurya, Running Lean（2012）；Andreessen, “The Only Thing That Matters”（2007）；The Innovator's Solution（2003）；Graham, “Schlep Blindness”（2012）；Crossing the Chasm（1991）；Klein, “Performing a Project Premortem,” HBR 2007</td></tr>
+<tr><td>6、8</td><td>四層比喻、4 區 10 島、三個方向、五大底層功能、老闆四問、三個企管問題</td><td>本課講義（依 2025–26 公開資料整理，標〔推論〕處為本課推論）</td></tr>
+<tr><td>9</td><td>Thiel 七問；Maples 轉折；value-based pricing</td><td>Thiel, Zero to One（2014）第 13 章；Maples &amp; Ziebelman, Pattern Breakers（2024）第一部；Nagle &amp; Müller, The Strategy and Tactics of Pricing（6th ed., 2017）；Gurley, “All Revenue Is Not Created Equal”（2011）</td></tr>
+<tr><td>10</td><td>Helmer 七力；護城河不在模型；反方三刀</td><td>Helmer, 7 Powers（2016）；a16z, “The New Business of AI”（2020）；Andreessen 2026 訪談、Sequoia AI Ascent 2026（整理為三點是本課〔推論〕）</td></tr></table>
+<p class="src">本整理只收錄課程講義與簡報裡實際講過的理論，順序與用語跟各週講義一致；每一節末尾的「到期末怎麼用」是本整理加的連結，標為〔推論〕。2026/11/29。</p>
+</section>
+</body></html>
