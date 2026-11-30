@@ -13,7 +13,7 @@ node -e "const {chromium}=require('playwright');(async()=>{const b=await chromiu
 | WEEK6_HANDOUT.html | materials/Week6_講義.pdf |
 | WEEK8_HANDOUT.html | materials/Week8_講義.pdf |
 | ISLANDS_COMPANIES_HANDOUT.html（由 islands-data.mjs 產生，見 PROJECT_STATE 2026-11-26） | materials/群島15家公司_講義.pdf（16 頁） |
-| WEEK9_HANDOUT.html | materials/Week9_講義.pdf（4 頁：三把尺、一箱怎麼開、推薦給組） |
+| ISLANDS_TEACHING_GUIDE.html | materials/群島15家公司_講師手冊.pdf（18 頁：Week 9 講義；15 家每家創辦人、募資、產品、三把尺、框架、討論題）。舊的 Week9_講義.pdf（5 頁）11/30 刪除 |
 | WEEK10_HANDOUT.html | materials/Week10_講義.pdf（4 頁：五問公司版、比較表、反方、期末六頁） |
 | ISLANDS_INTRO.html | docs/handouts/ISLANDS_INTRO.pdf（群島怎麼玩，A4 橫式 4 頁投影） |
 | MIDTERM_STATUS_NOTICE_1112.md | （純文字，貼 TronClass／LINE） |
