@@ -9,3 +9,10 @@ test('上台場次：依組碼前一半 12/11、後一半 12/18；單數時 12/1
  assert.equal(m.get('AAAA').label,'12/11 第一場');assert.equal(m.get('MMMM').label,'12/11 第一場');assert.equal(m.get('ZZZZ').label,'12/18 第二場');
  assert.equal(STAGES[12].date,'12/18');
 });
+
+test('個人期末與不及格標記：只認 SUMMARY|solo=1／SUMMARY|fail=1；SOLO 鍵', async()=>{
+ const {isSoloNote,isFailNote,soloKey,FLAG_WEEK,SOLO_NOTE,FAIL_NOTE}=await import('../final-core.mjs');
+ assert.equal(FLAG_WEEK,11);assert.equal(isSoloNote(SOLO_NOTE),true);assert.equal(isFailNote(FAIL_NOTE),true);
+ assert.equal(isSoloNote(FAIL_NOTE),false);assert.equal(isFailNote(SOLO_NOTE),false);assert.equal(isSoloNote(''),false);
+ assert.equal(soloKey('a113270099'),'SOLOA113270099');assert.ok(/^[A-Za-z0-9]{5,20}$/.test(soloKey('A1132700999')));
+});

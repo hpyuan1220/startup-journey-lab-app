@@ -36,9 +36,10 @@ function render(){
   const indOf=id=>{const r=w4.find(x=>x.student_id===id);return r?industryName(normalizeWeek4(r.data)):'';};
   const teams=(data.teams||[]).filter(t=>t.class_id===c.id).sort((a,b)=>a.name.localeCompare(b.name,'zh-Hant'));
   const inTeam=new Set(members.filter(m=>m.team_id).map(m=>m.student_id));
-  const noTeam=ids.filter(id=>!inTeam.has(id)).map(id=>({id,name:nameOf(id),ind:indOf(id),wants:!!members.find(m=>m.student_id===id)?.wants_assignment}));
+  const flagOf=id=>(data.remarks||[]).find(r=>r.class_id===c.id&&r.student_id===id&&Number(r.week)===11)?.note||'';const skip=id=>/^SUMMARY\|(solo|fail)=1\b/.test(flagOf(id));const soloN=ids.filter(id=>!inTeam.has(id)&&/^SUMMARY\|solo=1\b/.test(flagOf(id))).length,failN=ids.filter(id=>!inTeam.has(id)&&/^SUMMARY\|fail=1\b/.test(flagOf(id))).length;
+  const noTeam=ids.filter(id=>!inTeam.has(id)&&!skip(id)).map(id=>({id,name:nameOf(id),ind:indOf(id),wants:!!members.find(m=>m.student_id===id)?.wants_assignment}));
   const live=el('div','',sec,'tw4-live');const stat=(n,label)=>{const b=el('div','',live);el('b',String(n),b);el('span',label,b);};
-  stat(teams.length,'組');stat(inTeam.size,'已有組');stat(noTeam.length,'還沒有組');stat(noTeam.filter(x=>x.wants).length,'想請老師分組');stat(teams.filter(t=>teamSummary(t,members).complete).length,'建好的組');
+  stat(teams.length,'組');stat(inTeam.size,'已有組');stat(noTeam.length,'還沒有組');if(soloN)stat(soloN,'個人期末（不用分組）');if(failN)stat(failN,'已標不及格');stat(noTeam.filter(x=>x.wants).length,'想請老師分組');stat(teams.filter(t=>teamSummary(t,members).complete).length,'建好的組');
   const grid=el('div','',sec,'tt-grid');
   for(const t of teams){
    const sm=teamSummary(t,members);

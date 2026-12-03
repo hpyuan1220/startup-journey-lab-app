@@ -16,6 +16,12 @@ export const C_MAX=30;
 export const PERSONAL_ITEMS=[['開 ≥2 箱',5],['推薦 1 家給組',5],['理由卡完成（3 來源＋一句話）',5],['Week 9＋10 課堂兩題',5]];
 export const FINAL_PAGE_TITLES=['這家公司一句話','錢流與收費、以前誰在做','為什麼是現在','為什麼不是另外兩家','風險與反方最狠的一刀','台灣同層／我們學到什麼'];
 export const teamKey=code=>'TEAM'+String(code||'').toUpperCase();
+// 個人期末（老師 12/3 定：少數學生期末自己做、不分組）。標記存 teacher_remarks week 11 的本人學號，note＝「SUMMARY|solo=1」；
+// 期末「報告五項」（＝組分五項，個人做）存 week 12 的 'SOLO'+學號。學號不寫進程式碼。不及格標記同一格：「SUMMARY|fail=1」。
+export const FLAG_WEEK=11,SOLO_NOTE='SUMMARY|solo=1',FAIL_NOTE='SUMMARY|fail=1';
+export const isSoloNote=note=>/^SUMMARY\|solo=1\b/.test(String(note||''));
+export const isFailNote=note=>/^SUMMARY\|fail=1\b/.test(String(note||''));
+export const soloKey=id=>'SOLO'+String(id||'').toUpperCase();
 // 上台場次：依組碼排序，前一半（無條件進位）12/11 Week 11、後一半 12/18 Week 12（老師 11/29 定：評分表要標示每組哪一場）。
 export const STAGES={11:{week:11,date:'12/11',label:'12/11 第一場'},12:{week:12,date:'12/18',label:'12/18 第二場'}};
 export function stageOf(index,total){const half=Math.ceil(Number(total)/2);return index<half?STAGES[11]:STAGES[12];}

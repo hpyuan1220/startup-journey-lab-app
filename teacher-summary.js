@@ -1,7 +1,7 @@
 import {resolveQuestions,attendance,stampLabel,questionKeys,normalizeWeek4,industryName,CLASSQ_WEEKS} from './week4-core.mjs?v=20261203-win';
 import {normalizeWeek5} from './week5-core.mjs?v=20261104-rb';
 import {parseScore,completion,scoreTotal,C_MAX as MT_C_MAX,P_EACH,B_EACH} from './teacher-midterm.js?v=20261112-mt2';
-import {GROUP_ITEMS,PERSONAL_ITEMS,teamKey,parseGroup,parsePersonal,groupSum,personalCompletion,finalTotal,stageMap,C_MAX as FN_C_MAX} from './final-core.mjs?v=20261129-stage';
+import {FLAG_WEEK,FAIL_NOTE,isFailNote,isSoloNote,soloKey,GROUP_ITEMS,PERSONAL_ITEMS,teamKey,parseGroup,parsePersonal,groupSum,personalCompletion,finalTotal,stageMap,C_MAX as FN_C_MAX} from './final-core.mjs?v=20261203-solo';
 import {COMPANY_NAME,normalizeReps,teamReps} from './islands-core.mjs?v=20261112-w10';
 import {normalizeCompare} from './compare-core.mjs?v=20261114-fin2';
 import {findRemark,listenRemarks} from './teacher-remarks.mjs?v=20261025-w5';
@@ -9,8 +9,8 @@ import {findRemark,listenRemarks} from './teacher-remarks.mjs?v=20261025-w5';
 // 這裡不存任何分數：所有數字都從既有紀錄算出來（期中存 week 7、期末存 week 11／12 的 teacher_remarks；出席從各週課堂題的存檔時間）。權重只存在這台電腦的瀏覽器（localStorage），學生看不到這一區。
 const ATT_WEEKS=[4,5,...CLASSQ_WEEKS];// 4,5,6,8,9,10
 // 老師 12/3：從沒出現的學生直接不及格、總表不再顯示。標記存在 teacher_remarks 的 week 11 個人列（week 11 的組評語用 TEAM 開頭的鍵，不會撞），note＝「SUMMARY|fail=1」。學號不寫進程式碼。
-const FAIL_WEEK=11,FAIL_NOTE='SUMMARY|fail=1';
-export const isFailNote=note=>/^SUMMARY\|fail=1\b/.test(String(note||''));
+const FAIL_WEEK=FLAG_WEEK;
+export {isFailNote};
 const WKEY='sjl-summary-weights';
 const DEFAULT_W={att:20,mid:40,fin:40};
 export function loadWeights(){try{const o=JSON.parse(localStorage.getItem(WKEY)||'null');if(o&&['att','mid','fin'].every(k=>Number.isFinite(Number(o[k]))))return {att:+o.att,mid:+o.mid,fin:+o.fin};}catch(e){}return {...DEFAULT_W};}
@@ -51,14 +51,15 @@ function rowsFor(c){
   const sc=parseScore(findRemark(data.remarks,c.id,id,7)?.note);const comp=completion(d4,r4?.stamps,d5,r5?.stamps);const mid=scoreTotal(comp,sc);const midDone=sc.c!==null;
   // 期末（week 12）：組分看組、個人上台看本人、完成度電腦算
   const m=members.find(x=>x.student_id===id);const t=m?teams.find(tt=>tt.id===m.team_id):null;
-  const g=t?parseGroup(findRemark(data.remarks,c.id,teamKey(t.code),12)?.note):null;const gsum=g?groupSum(g):0;const gDone=!!g&&g.g.every(x=>x!==null);
+  const solo=isSoloNote(findRemark(data.remarks,c.id,id,FLAG_WEEK)?.note);
+  const g=solo?parseGroup(findRemark(data.remarks,c.id,soloKey(id),12)?.note):t?parseGroup(findRemark(data.remarks,c.id,teamKey(t.code),12)?.note):null;const gsum=g?groupSum(g):0;const gDone=!!g&&g.g.every(x=>x!==null);
   const p=parsePersonal(findRemark(data.remarks,c.id,id,12)?.note);
   const prog=isl.find(r=>r.student_id===id)?.data||null;const q=w=>att.find(a=>a.week===w)?.present||false;
   const fcomp=personalCompletion({prog,reps:normalizeReps(m?.reps),classq9:q(9),classq10:q(10)});
   const fin=finalTotal(g||{g:[]},p.c,fcomp.total);const finDone=gDone&&p.c!==null;
-  let pick='';if(t){const ms=members.filter(x=>x.team_id===t.id);const reps=teamReps(ms);pick=normalizeCompare(t.compare||{},[1,2,3].map(k=>reps[k]?.company).filter(Boolean)).pick.company||'';}
+  let pick='';if(t&&!solo){const ms=members.filter(x=>x.team_id===t.id);const reps=teamReps(ms);pick=normalizeCompare(t.compare||{},[1,2,3].map(k=>reps[k]?.company).filter(Boolean)).pick.company||'';}
   const failed=isFailNote(findRemark(data.remarks,c.id,id,FAIL_WEEK)?.note);
-  return {failed,n:i+1,id,name:nameOf(id),ind:d4?industryName(d4):'',att,attN,attPct,sc,comp,mid,midDone,team:t,stage:t?stages.get(t.code):null,pick,g,gsum,gDone,p,fcomp,fin,finDone,ref:refTotal({attPct,mid,fin},weights)};
+  return {solo,failed,n:i+1,id,name:nameOf(id),ind:d4?industryName(d4):'',att,attN,attPct,sc,comp,mid,midDone,team:t,stage:t?stages.get(t.code):null,pick,g,gsum,gDone,p,fcomp,fin,finDone,ref:refTotal({attPct,mid,fin},weights)};
  });
 }
 function render(){body.replaceChildren();if(!data)return;
@@ -74,9 +75,9 @@ function render(){body.replaceChildren();if(!data)return;
    const td=el('td','',row);const btn=el('button',(open.has(r.id)?'▾ ':'▸ ')+r.id+'　'+(r.name||''),td,'quiet');btn.type='button';btn.style.padding='2px 6px';btn.addEventListener('click',()=>{if(open.has(r.id))open.delete(r.id);else open.add(r.id);render();});
    el('td',`${r.attN}　${r.att.map(a=>a.present?'●':a.state==='課後'?'◐':'○').join('')}`,row).title=r.att.map(a=>`W${a.week} ${a.state}`).join('、');
    el('td',r.midDone?String(r.mid):`${r.mid}（上台未打）`,row,r.midDone?'':'w4-hint');
-   el('td',r.finDone?String(r.fin):`${r.fin}（${r.team?(r.gDone?'上台未打':'組分未打'):'沒組'}）`,row,r.finDone?'':'w4-hint');
+   el('td',r.finDone?String(r.fin):`${r.fin}（${r.solo?(r.gDone?'上台未打':'報告未打'):r.team?(r.gDone?'上台未打':'組分未打'):'沒組'}）`,row,r.finDone?'':'w4-hint');
    const tdr=el('td',r.ref===null?'—':String(r.ref),row);tdr.style.fontWeight='700';if(!(r.midDone&&r.finDone)){tdr.style.color='#8a847a';tdr.title='期中或期末還沒打完，這個數字會變';}
-   el('td',r.team?`${r.team.name}（${r.team.code}）／${r.stage?r.stage.label:''}／${r.pick?(COMPANY_NAME[r.pick]||r.pick):'未選定'}`:'沒組',row,r.team?'':'tw4-no');
+   el('td',r.solo?'個人期末（不分組）':r.team?`${r.team.name}（${r.team.code}）／${r.stage?r.stage.label:''}／${r.pick?(COMPANY_NAME[r.pick]||r.pick):'未選定'}`:'沒組',row,r.solo||r.team?'':'tw4-no');
    if(open.has(r.id)){const dr=el('tr','',tb);const dtd=el('td','',dr);dtd.colSpan=7;const box=el('div','',dtd,'tw4-detail');
     const sect=(title)=>{const d=el('div','',box);d.style.margin='6px 0';el('b',title,d);return d;};
     const s1=sect(`出席（六週課堂兩題，課中答完才算）：${r.attN} / 6 ＝ ${r.attPct}%`);const ul1=el('ul','',s1);for(const a of r.att)el('li',`Week ${a.week}：${a.state}${a.last?'（最後存檔 '+new Date(a.last).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+'）':''}`,ul1);
@@ -85,8 +86,8 @@ function render(){body.replaceChildren();if(!data)return;
     el('li','完成度 Week 4：'+r.comp.w4.map((ok,i)=>(ok?'✓':'✗')+w4n[i]).join('　')+(r.ind?`　｜產業線：${r.ind}`:''),ul2);
     el('li','完成度 Week 5：'+r.comp.w5.map((ok,i)=>(ok?'✓':'✗')+w5n[i]).join('　'),ul2);
     el('li',`PDF（TronClass）：Week 4 ${r.sc.p[0]?'已交':'未交'}、Week 5 ${r.sc.p[1]?'已交':'未交'}`,ul2);
-    const s3=sect(`期末 ${r.fin} / 100 ＝ 組分 ${r.gsum} / 50 ＋ 上台 ${r.p.c===null?'未打':r.p.c} / ${FN_C_MAX} ＋ 完成度 ${r.fcomp.total} / 20`);const ul3=el('ul','',s3);
-    if(r.team){el('li',`組：${r.team.name}（${r.team.code}）　場次：${r.stage?r.stage.label:''}　選定：${r.pick?(COMPANY_NAME[r.pick]||r.pick):'未選定'}`,ul3);el('li','組分五項：'+GROUP_ITEMS.map((it,i)=>`${it[0]} ${r.g.g[i]===null?'—':r.g.g[i]}`).join('　')+`　｜PDF 五段 ${r.g.pdf?'已交':'未交'}`,ul3);}else el('li','還沒有組：組分與上台都算 0。',ul3);
+    const s3=sect(`期末 ${r.fin} / 100 ＝ ${r.solo?'個人報告':'組分'} ${r.gsum} / 50 ＋ 上台 ${r.p.c===null?'未打':r.p.c} / ${FN_C_MAX} ＋ 完成度 ${r.fcomp.total} / 20`);const ul3=el('ul','',s3);
+    if(r.solo){el('li','個人期末（不分組）：報告五項打他自己的報告：'+GROUP_ITEMS.map((it,i)=>`${it[0]} ${r.g.g[i]===null?'—':r.g.g[i]}`).join('　')+`　｜PDF ${r.g.pdf?'已交':'未交'}`,ul3);}else if(r.team){el('li',`組：${r.team.name}（${r.team.code}）　場次：${r.stage?r.stage.label:''}　選定：${r.pick?(COMPANY_NAME[r.pick]||r.pick):'未選定'}`,ul3);el('li','組分五項：'+GROUP_ITEMS.map((it,i)=>`${it[0]} ${r.g.g[i]===null?'—':r.g.g[i]}`).join('　')+`　｜PDF 五段 ${r.g.pdf?'已交':'未交'}`,ul3);}else el('li','還沒有組：組分與上台都算 0。',ul3);
     el('li','個人完成度：'+PERSONAL_ITEMS.map((it,i)=>`${r.fcomp.items[i]?'✓':'✗'}${it[0]}（${it[1]}）`).join('　')+`　｜開過 ${r.fcomp.boxes} 箱`,ul3);
     {const fb=el('button','標為不及格，從總表隱藏',box,'quiet');fb.type='button';fb.addEventListener('click',()=>setFail(c,r,true,fb));}
     const s4=sect(`參考總分 ${r.ref===null?'—':r.ref} ＝ 出席 ${r.attPct}% × ${weights.att} ＋ 期中 ${r.mid} × ${weights.mid} ＋ 期末 ${r.fin} × ${weights.fin}，除以 ${weights.att+weights.mid+weights.fin}`);el('p','只供參考：期中或期末還沒打完的人，這個數字會隨著你打分而變。',s4,'w4-hint');
@@ -99,7 +100,7 @@ function render(){body.replaceChildren();if(!data)return;
 async function setFail(c,r,on,btn){btn.disabled=true;try{const res=await call({action:'teacher_remark',class_id:c.id,student_id:r.id,week:FAIL_WEEK,tag:'',note:on?FAIL_NOTE:''});data.remarks=(data.remarks||[]).filter(x=>!(x.class_id===c.id&&x.student_id===r.id));data.remarks.push(...(res.remarks||[]));open.delete(r.id);render();status.textContent=on?`${r.name||r.id} 已標不及格，不再顯示。`:`${r.name||r.id} 已放回總表。`;}catch(e){status.textContent=e.message;btn.disabled=false;}}
 csvBtn.addEventListener('click',()=>{if(!data)return;const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
  const lines=[['班級','#','學號','姓名','產業線',...ATT_WEEKS.map(w=>`W${w} 課堂`),'出席週數','出席%','期中完成度/30','期中PDF/20','期中上台/50','期中/100','組','組碼','場次','選定','組分/50','期末上台/30','期末完成度/20','期末/100',`參考總分（出席${weights.att}/期中${weights.mid}/期末${weights.fin}）`].join(',')];
- for(const c of data.classes)for(const r of rowsFor(c))lines.push([c.name,r.failed?'不及格':r.n,r.id,r.name,r.ind,...r.att.map(a=>a.state),r.attN,r.attPct,r.comp.total*B_EACH,(r.sc.p[0]?P_EACH:0)+(r.sc.p[1]?P_EACH:0),r.sc.c??'',r.mid,r.team?.name||'',r.team?.code||'',r.stage?.label||'',r.pick?(COMPANY_NAME[r.pick]||r.pick):'',r.gsum,r.p.c??'',r.fcomp.total,r.fin,r.failed?'不及格（老師定）':(r.ref??'')].map(q).join(','));
+ for(const c of data.classes)for(const r of rowsFor(c))lines.push([c.name,r.failed?'不及格':r.n,r.id,r.name,r.ind,...r.att.map(a=>a.state),r.attN,r.attPct,r.comp.total*B_EACH,(r.sc.p[0]?P_EACH:0)+(r.sc.p[1]?P_EACH:0),r.sc.c??'',r.mid,r.solo?'個人期末':(r.team?.name||''),r.solo?'':(r.team?.code||''),r.stage?.label||'',r.pick?(COMPANY_NAME[r.pick]||r.pick):'',r.gsum,r.p.c??'',r.fcomp.total,r.fin,r.failed?'不及格（老師定）':(r.ref??'')].map(q).join(','));
  const blob=new Blob(['﻿'+lines.join('\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='semester-summary-'+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);});
 reloadBtn.addEventListener('click',load);
 // 期中／期末評分表存了分數會廣播 sjl-remarks：總表跟著更新，不用自己按重新載入。
