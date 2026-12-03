@@ -1,4 +1,4 @@
-import {resolveQuestions,attendance,stampLabel,classDate,attendanceLabel,classWindow,CLASS_SCHEDULE,DEFAULT_QUESTIONS,CLASSQ_WEEKS,normalizeClassQ,QKEYS,questionKeys} from './week4-core.mjs?v=20261128-mk';
+import {resolveQuestions,attendance,stampLabel,classDate,attendanceLabel,classWindow,CLASS_SCHEDULE,DEFAULT_QUESTIONS,CLASSQ_WEEKS,normalizeClassQ,QKEYS,questionKeys} from './week4-core.mjs?v=20261203-win';
 import {remarkEditor,findRemark,mergeRemarks,listenRemarks,suggestTagResearch,freezeSuggestions} from './teacher-remarks.mjs?v=20261025-w5';
 // 教師洞察 · 只有課堂兩題的週（Week 6 起；例如 11/6 跟 Week 5 同一天上）
 // 每週一塊：改兩題（留白用預設）＋一人一列（出席、Q1／Q2 存檔時間、備註；點代號看全文與 AI 評語）。出席跟 Week 5 分開算。
@@ -11,7 +11,7 @@ const fmt=iso=>{if(!iso)return '';const d=new Date(iso);const p=n=>String(n).pad
 const blocks=CLASSQ_WEEKS.map(week=>{
  const root=document.createElement('section');root.id='teacher-week'+week;root.className='tw4';(dashboard.querySelector('.statusbar')||dashboard).after(root);
  el('h2',`Week ${week} 課堂題：出席、各題存檔時間`,root);
- el('p',`出席規則同 Week 4／5：Week ${week} 頁的兩題在上課日（${attendanceLabel(week)}）${CLASS_SCHEDULE.start}–${CLASS_SCHEDULE.end} 內存檔＝Week ${week} 出席；跟同一天其他週的兩題分開算。`,root,'tw2-intro');
+ el('p',`出席規則同 Week 4／5：Week ${week} 頁的兩題在 ${attendanceLabel(week)} 內存檔＝Week ${week} 出席；跟同一天其他週的兩題分開算。`,root,'tw2-intro');
  const status=el('p','',root);status.setAttribute('role','status');
  const reloadBtn=el('button',`重新載入 Week ${week}`,root,'quiet');reloadBtn.type='button';reloadBtn.addEventListener('click',load);
  const body=el('div','',root);

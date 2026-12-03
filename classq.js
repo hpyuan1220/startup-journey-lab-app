@@ -1,4 +1,4 @@
-import {CLASSQ_WEEKS,emptyClassQ,normalizeClassQ,labelText,classDate,attendanceLabel,CLASS_SCHEDULE,WRITE_OPEN_LABEL,CLASS_Q_AI_LIMIT,QKEYS,questionKeys} from './week4-core.mjs?v=20261128-mk';
+import {CLASSQ_WEEKS,emptyClassQ,normalizeClassQ,labelText,classDate,attendanceLabel,CLASS_SCHEDULE,WRITE_OPEN_LABEL,CLASS_Q_AI_LIMIT,QKEYS,questionKeys} from './week4-core.mjs?v=20261203-win';
 import {buildPrompt5} from './week5-core.mjs?v=20261104-rb';
 import {showRelogin} from './relogin.mjs?v=20261106-ms';
 // 只有課堂題的週（Week 6 起）：一頁只有 2–5 題＋AI 評語（題數看 questions 有幾題；Q1、Q2 一定有）。跟 Week 4／5 的課堂兩題同一套規則：
@@ -32,7 +32,7 @@ const h1=el('h1','今天的課堂兩題',head);
 const rule=el('p','',head,'w4-rule');
 const quiz=el('section','',page,'w4-quiz');
 const quizHead=el('div','',quiz,'w4-quiz-head');const quizH2=el('h2','課堂兩題',quizHead);const quizWhen=el('span','',quizHead,'w4-quiz-when');
-const ruleHint=el('p',`上課時段內兩題都存檔＝Week ${week} 出席；之後還是可以答，但標「課後」、不算出席。答完可以按「讓 AI 評我的答案」，評語直接出現在答案下面（選填、不計分、每題 ${CLASS_Q_AI_LIMIT} 次）。`,quiz,'w4-hint');
+const ruleHint=el('p',`${attendanceLabel(week)} 內兩題都存檔＝Week ${week} 出席；之後還是可以答，但標「課後」、不算出席。答完可以按「讓 AI 評我的答案」，評語直接出現在答案下面（選填、不計分、每題 ${CLASS_Q_AI_LIMIT} 次）。`,quiz,'w4-hint');
 const qBlocks={};
 for(const k of QKEYS){
  const b=el('div','',quiz,'w4-q');b.hidden=!['q1','q2'].includes(k);const title=el('p','',b,'w4-q-title');
@@ -75,7 +75,7 @@ saveBtn.addEventListener('click',()=>save(false));
 const fmt=iso=>{if(!iso)return '';const d=new Date(iso);const p=n=>String(n).padStart(2,'0');return `${d.getMonth()+1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}（${labelText(iso)}）`;};
 function renderStamps(){const st=row?.stamps||{};for(const k of keys)qBlocks[k].stamp.textContent=st[k]?'已存 '+fmt(st[k]):'未存';prog.textContent=`${nqText()} ${keys.filter(k=>st[k]).length}/${nq()} 已存`;}
 function applyQuestions(){keys=questionKeys(questions);for(const k of QKEYS){const b=qBlocks[k];b.box.hidden=!keys.includes(k);b.title.textContent=`Q${QKEYS.indexOf(k)+1} ${questions?.[k]||''}`;}
- const t=nqText();eyebrow.textContent=`WEEK ${week} · 課堂${t}`;h1.textContent=`今天的課堂${t}`;quizH2.textContent=`課堂${t}`;ruleHint.textContent=`上課時段內${t}都存檔＝Week ${week} 出席；之後還是可以答，但標「課後」、不算出席。答完可以按「讓 AI 評我的答案」，評語直接出現在答案下面（選填、不計分、每題 ${CLASS_Q_AI_LIMIT} 次）。`;rule.textContent=rule.textContent.replace('兩題',t);quizWhen.textContent=`上課日 ${CLASS_SCHEDULE.start}–${CLASS_SCHEDULE.end} 內答完＝出席`;}
+ const t=nqText();eyebrow.textContent=`WEEK ${week} · 課堂${t}`;h1.textContent=`今天的課堂${t}`;quizH2.textContent=`課堂${t}`;ruleHint.textContent=`${attendanceLabel(week)} 內${t}都存檔＝Week ${week} 出席；之後還是可以答，但標「課後」、不算出席。答完可以按「讓 AI 評我的答案」，評語直接出現在答案下面（選填、不計分、每題 ${CLASS_Q_AI_LIMIT} 次）。`;rule.textContent=rule.textContent.replace('兩題',t);quizWhen.textContent=`上課日 ${CLASS_SCHEDULE.start}–${CLASS_SCHEDULE.end} 內答完＝出席`;}
 function applyLock(r){locked=r.write_open===false;if(!locked)return;
  const note=document.createElement('p');note.className='w4-msg w4-lock';note.setAttribute('role','status');note.textContent=`${WRITE_OPEN_LABEL} 開放作答：現在可以先看題目，還不能填、不能存。`;page.before(note);
  page.querySelectorAll('textarea,button').forEach(x=>{x.disabled=true;});queueMicrotask(()=>{msg.textContent='';});}
@@ -90,7 +90,7 @@ async function save(auto){
  finally{saving=false;}
 }
 async function load(){
- const date=classDate(week);rule.textContent=`上課日 ${attendanceLabel(week)} ${CLASS_SCHEDULE.start}–${CLASS_SCHEDULE.end} 內兩題都存檔＝Week ${week} 出席。`;
+ const date=classDate(week);rule.textContent=`${attendanceLabel(week)} 內兩題都存檔＝Week ${week} 出席。`;
  quizWhen.textContent=`上課日 ${CLASS_SCHEDULE.start}–${CLASS_SCHEDULE.end} 內答完＝出席`;
  if(!session?.token){msg.textContent='';page.hidden=true;el('h2','先進入你的班級',root);el('p','用學號和班級邀請碼進入後，就可以答課堂兩題。',root);const a=el('a','前往學生入口 →',root,'primary-link');a.href=`index.html?return=week${week}#student`;return;}
  try{

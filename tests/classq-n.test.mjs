@@ -41,15 +41,19 @@ test('Edge：老師存第 3 題 → 學生 classq_load 看到三題；class_q_ai
  await h.call({action:'teacher_week_questions',class_id:'class-a',week:9,questions:{}},'teacher-token');assert.equal(h.tables.week_questions.length,0);
 });
 
-test('Week 9 補答日：12/4 課中答完也算 Week 9 出席；課後不算', async()=>{
- const {attendance,attendanceLabel,MAKEUP_DAYS}=await import('../week4-core.mjs');
- const d1127='2026-11-27T14:00:00+08:00',d1204='2026-12-04T15:30:00+08:00',late='2026-12-04T18:00:00+08:00';
- assert.deepEqual(MAKEUP_DAYS,{9:['2026-12-04']});
+test('Week 9＋10 延長時段：12/3 20:00 起到 12/4 16:00 存檔算出席；11/27 課中照算；16:00 後不算', async()=>{
+ const {attendance,attendanceLabel,attendanceWindows,stampLabel}=await import('../week4-core.mjs');
+ const d1127='2026-11-27T14:00:00+08:00',eve='2026-12-03T21:00:00+08:00',morn='2026-12-04T10:00:00+08:00',d1530='2026-12-04T15:30:00+08:00',late='2026-12-04T16:30:00+08:00',early='2026-12-03T19:00:00+08:00';
  assert.equal(attendance({q1:d1127,q2:d1127},9),true);
- assert.equal(attendance({q1:d1204,q2:d1204},9),true,'12/4 課中補答');
- assert.equal(attendance({q1:d1127,q2:d1204},9),true,'一題 11/27、一題 12/4');
- assert.equal(attendance({q1:d1204,q2:late},9),false);
- assert.equal(attendance({q1:d1204,q2:d1204},10),true,'Week 10 自己的兩題照常');
- assert.equal(attendance({q1:d1127,q2:d1127},10),false,'Week 10 不會反過來吃 11/27');
- assert.equal(attendanceLabel(9),'11/27 或 12/04');assert.equal(attendanceLabel(10),'12/04');
+ assert.equal(attendance({q1:eve,q2:morn},9),true,'今晚＋明早');
+ assert.equal(attendance({q1:d1127,q2:d1530},9),true);
+ assert.equal(attendance({q1:d1530,q2:late},9),false,'16:00 後不算');
+ assert.equal(attendance({q1:early,q2:early},9),false,'20:00 前不算');
+ assert.equal(attendance({q1:eve,q2:d1530},10),true);
+ assert.equal(attendance({q1:late,q2:late},10),false,'Week 10 原 13–17 改成 16:00 截止');
+ assert.equal(attendance({q1:d1127,q2:d1127},10),false);
+ assert.equal(attendanceWindows(10).length,1);assert.equal(attendanceWindows(9).length,2);
+ assert.equal(attendanceLabel(9),'11/27 13:00–17:00 或 12/3 20:00–12/4 16:00');assert.equal(attendanceLabel(10),'12/3 20:00–12/4 16:00');
+ assert.equal(attendanceLabel(8),'11/20 13:00–17:00');
+ assert.equal(stampLabel(eve).kind,'in');assert.equal(stampLabel(late).kind,'after');
 });

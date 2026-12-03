@@ -105,19 +105,30 @@ export function classWindow(date){const s=CLASS_SCHEDULE;return [Date.parse(`${d
 /** 回 {kind:'in',week} 或 {kind:'after'}；無效時間回 null */
 export function stampLabel(iso){
  const t=Date.parse(iso||'');if(!Number.isFinite(t))return null;
- for(const [week,date] of CLASS_SCHEDULE.days){const [a,b]=classWindow(date);if(t>=a&&t<=b)return {kind:'in',week};}
+ // 用各週的出席時段（含老師另開的時段；被取代的原上課時段不算）。
+ for(const [week] of CLASS_SCHEDULE.days)for(const [a,b] of attendanceWindows(week))if(t>=a&&t<=b)return {kind:'in',week};
  return {kind:'after'};
 }
-// 補答日（老師 11/28 定）：Week 9 上課忘了讓學生答，兩題延到 12/4 課中補答也算 Week 9 出席（12/4 當天 Week 9＋Week 10 共四題）。
-export const MAKEUP_DAYS={9:['2026-12-04']};
-export const attendanceDates=week=>[classDate(week),...(MAKEUP_DAYS[Number(week)]||[])].filter(Boolean);
-/** 出席：該週的 q1、q2 都在那一週的上課時段內存檔（有補答日的週：都落在上課日或補答日任一時段內也算） */
+// 出席時段：預設＝上課日 13:00–17:00。老師另外開的時段放在 EXTRA_WINDOWS（[開始, 結束]，含時區）。
+// 11/28：Week 9 上課忘了讓學生答，延到 12/4 補答。12/3 晚上老師改成：Week 9＋Week 10 四題，12/3 20:00 起到 12/4 16:00 存檔都算出席（取代 12/4 13:00–17:00）。
+export const EXTRA_WINDOWS={9:[['2026-12-03T20:00:00+08:00','2026-12-04T16:00:00+08:00']],10:[['2026-12-03T20:00:00+08:00','2026-12-04T16:00:00+08:00']]};
+// 有 EXTRA_WINDOWS 且原上課日落在其中某個時段的那一天，原上課日時段不再單獨算（Week 10 的 12/4 13:00–17:00 → 改成 16:00 截止）。
+export function attendanceWindows(week){
+ const w=Number(week),extra=(EXTRA_WINDOWS[w]||[]).map(([a,b])=>[Date.parse(a),Date.parse(b)]);const date=classDate(w);const out=[];
+ if(date){const [a,b]=classWindow(date);if(!extra.some(([x,y])=>a<=y&&b>=x))out.push([a,b]);}
+ return [...out,...extra];
+}
+/** 出席：該週每一題都在該週任一出席時段內存檔 */
 export function attendance(stamps,week,keys=['q1','q2']){
- // 用「那一週的上課日」判斷（同一天可以有兩週：11/6＝Week 5＋Week 6，各算各的）。題數不固定的週傳 questionKeys(q)。
- const wins=attendanceDates(week).map(classWindow);if(!wins.length)return false;
+ // 用「那一週的出席時段」判斷（同一天可以有兩週：11/6＝Week 5＋Week 6，各算各的）。題數不固定的週傳 questionKeys(q)。
+ const wins=attendanceWindows(week);if(!wins.length)return false;
  return keys.length>0&&keys.every(k=>{const t=Date.parse(stamps?.[k]||'');return wins.some(([a,b])=>t>=a&&t<=b);});
 }
-export const attendanceLabel=week=>attendanceDates(week).map(d=>d.slice(5).replace('-','/')).join(' 或 ');
+const fmtTW=t=>{const d=new Date(t+8*3600e3);return `${d.getUTCMonth()+1}/${d.getUTCDate()} ${String(d.getUTCHours()).padStart(2,'0')}:${String(d.getUTCMinutes()).padStart(2,'0')}`;};
+/** 給人看的出席時段，例：「11/27 13:00–17:00 或 12/3 20:00–12/4 16:00」 */
+export function attendanceLabel(week){
+ return attendanceWindows(week).map(([a,b])=>{const A=fmtTW(a),B=fmtTW(b);const [da,ta]=A.split(' '),[db,tb]=B.split(' ');return da===db?`${da} ${ta}–${tb}`:`${A}–${B}`;}).join(' 或 ');
+}
 export const labelText=iso=>{const l=stampLabel(iso);return l?(l.kind==='in'?'課中':'課後'):'';};
 
 // ---- 課堂兩題：老師可改；留白用預設，再留白用通用題 ----

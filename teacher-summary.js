@@ -1,4 +1,4 @@
-import {resolveQuestions,attendance,stampLabel,questionKeys,normalizeWeek4,industryName,CLASSQ_WEEKS} from './week4-core.mjs?v=20261128-mk';
+import {resolveQuestions,attendance,stampLabel,questionKeys,normalizeWeek4,industryName,CLASSQ_WEEKS} from './week4-core.mjs?v=20261203-win';
 import {normalizeWeek5} from './week5-core.mjs?v=20261104-rb';
 import {parseScore,completion,scoreTotal,C_MAX as MT_C_MAX,P_EACH,B_EACH} from './teacher-midterm.js?v=20261112-mt2';
 import {GROUP_ITEMS,PERSONAL_ITEMS,teamKey,parseGroup,parsePersonal,groupSum,personalCompletion,finalTotal,stageMap,C_MAX as FN_C_MAX} from './final-core.mjs?v=20261129-stage';
