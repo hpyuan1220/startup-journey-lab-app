@@ -8,6 +8,9 @@ import {findRemark,listenRemarks} from './teacher-remarks.mjs?v=20261025-w5';
 // 教師洞察 · 學期總表（參考用，不是正式成績）。老師 11/29 要求：把 Week 4、5、課堂兩題、期中、期末所有紀錄收在一張表，給一個參考總分，但每一筆都要看得到細節。
 // 這裡不存任何分數：所有數字都從既有紀錄算出來（期中存 week 7、期末存 week 11／12 的 teacher_remarks；出席從各週課堂題的存檔時間）。權重只存在這台電腦的瀏覽器（localStorage），學生看不到這一區。
 const ATT_WEEKS=[4,5,...CLASSQ_WEEKS];// 4,5,6,8,9,10
+// 老師 12/3：從沒出現的學生直接不及格、總表不再顯示。標記存在 teacher_remarks 的 week 11 個人列（week 11 的組評語用 TEAM 開頭的鍵，不會撞），note＝「SUMMARY|fail=1」。學號不寫進程式碼。
+const FAIL_WEEK=11,FAIL_NOTE='SUMMARY|fail=1';
+export const isFailNote=note=>/^SUMMARY\|fail=1\b/.test(String(note||''));
 const WKEY='sjl-summary-weights';
 const DEFAULT_W={att:20,mid:40,fin:40};
 export function loadWeights(){try{const o=JSON.parse(localStorage.getItem(WKEY)||'null');if(o&&['att','mid','fin'].every(k=>Number.isFinite(Number(o[k]))))return {att:+o.att,mid:+o.mid,fin:+o.fin};}catch(e){}return {...DEFAULT_W};}
@@ -54,14 +57,15 @@ function rowsFor(c){
   const fcomp=personalCompletion({prog,reps:normalizeReps(m?.reps),classq9:q(9),classq10:q(10)});
   const fin=finalTotal(g||{g:[]},p.c,fcomp.total);const finDone=gDone&&p.c!==null;
   let pick='';if(t){const ms=members.filter(x=>x.team_id===t.id);const reps=teamReps(ms);pick=normalizeCompare(t.compare||{},[1,2,3].map(k=>reps[k]?.company).filter(Boolean)).pick.company||'';}
-  return {n:i+1,id,name:nameOf(id),ind:d4?industryName(d4):'',att,attN,attPct,sc,comp,mid,midDone,team:t,stage:t?stages.get(t.code):null,pick,g,gsum,gDone,p,fcomp,fin,finDone,ref:refTotal({attPct,mid,fin},weights)};
+  const failed=isFailNote(findRemark(data.remarks,c.id,id,FAIL_WEEK)?.note);
+  return {failed,n:i+1,id,name:nameOf(id),ind:d4?industryName(d4):'',att,attN,attPct,sc,comp,mid,midDone,team:t,stage:t?stages.get(t.code):null,pick,g,gsum,gDone,p,fcomp,fin,finDone,ref:refTotal({attPct,mid,fin},weights)};
  });
 }
 function render(){body.replaceChildren();if(!data)return;
  const ws=weights.att+weights.mid+weights.fin;wsum.textContent=ws===100?'合計 100':`合計 ${ws}（不是 100 也可以，會按比例換算成 100 分）`;
- for(const c of data.classes){const sec=el('section','',body,'tw2-class');el('h3',c.name,sec);const R=rowsFor(c);
+ for(const c of data.classes){const sec=el('section','',body,'tw2-class');el('h3',c.name,sec);const ALL=rowsFor(c);const R=ALL.filter(r=>!r.failed);const F=ALL.filter(r=>r.failed);R.forEach((r,i)=>{r.n=i+1;});
   const live=el('div','',sec,'tw4-live');const stat=(n,l)=>{const b=el('div','',live);el('b',String(n),b);el('span',l,b);};
-  stat(R.length,'人');stat(R.filter(r=>r.midDone).length,'期中上台已打分');stat(R.filter(r=>r.finDone).length,'期末打完（組分＋上台）');
+  stat(R.length,'人（不含不及格）');if(F.length)stat(F.length,'已標不及格');stat(R.filter(r=>r.midDone).length,'期中上台已打分');stat(R.filter(r=>r.finDone).length,'期末打完（組分＋上台）');
   const avg=a=>a.length?Math.round(a.reduce((s,x)=>s+x,0)/a.length*10)/10:'—';
   stat(avg(R.map(r=>r.attN)),'平均出席週數 /6');stat(avg(R.filter(r=>r.midDone).map(r=>r.mid)),'期中平均（已打分）');stat(avg(R.filter(r=>r.finDone).map(r=>r.fin)),'期末平均（已打完）');
   const wrap=el('div','',sec,'tw4-wrap');const table=el('table','',wrap,'tm-table');const tr=el('tr','',el('thead','',table));
@@ -84,13 +88,18 @@ function render(){body.replaceChildren();if(!data)return;
     const s3=sect(`期末 ${r.fin} / 100 ＝ 組分 ${r.gsum} / 50 ＋ 上台 ${r.p.c===null?'未打':r.p.c} / ${FN_C_MAX} ＋ 完成度 ${r.fcomp.total} / 20`);const ul3=el('ul','',s3);
     if(r.team){el('li',`組：${r.team.name}（${r.team.code}）　場次：${r.stage?r.stage.label:''}　選定：${r.pick?(COMPANY_NAME[r.pick]||r.pick):'未選定'}`,ul3);el('li','組分五項：'+GROUP_ITEMS.map((it,i)=>`${it[0]} ${r.g.g[i]===null?'—':r.g.g[i]}`).join('　')+`　｜PDF 五段 ${r.g.pdf?'已交':'未交'}`,ul3);}else el('li','還沒有組：組分與上台都算 0。',ul3);
     el('li','個人完成度：'+PERSONAL_ITEMS.map((it,i)=>`${r.fcomp.items[i]?'✓':'✗'}${it[0]}（${it[1]}）`).join('　')+`　｜開過 ${r.fcomp.boxes} 箱`,ul3);
+    {const fb=el('button','標為不及格，從總表隱藏',box,'quiet');fb.type='button';fb.addEventListener('click',()=>setFail(c,r,true,fb));}
     const s4=sect(`參考總分 ${r.ref===null?'—':r.ref} ＝ 出席 ${r.attPct}% × ${weights.att} ＋ 期中 ${r.mid} × ${weights.mid} ＋ 期末 ${r.fin} × ${weights.fin}，除以 ${weights.att+weights.mid+weights.fin}`);el('p','只供參考：期中或期末還沒打完的人，這個數字會隨著你打分而變。',s4,'w4-hint');
    }}
-  if(!R.length)el('p','還沒有學生。',sec,'w4-hint');}
+  if(!R.length)el('p','還沒有學生。',sec,'w4-hint');
+  if(F.length){const det=el('details','',sec,'tw4-detail');el('summary',`已標不及格（不列入總表、不算平均）：${F.length} 人`,det);
+   for(const r of F){const line=el('div','',det,'w4-row');el('span',`${r.id}　${r.name||''}　不及格（老師定）`,line);const ub=el('button','取消，放回總表',line,'quiet');ub.type='button';ub.addEventListener('click',()=>setFail(c,r,false,ub));}}
+ }
 }
+async function setFail(c,r,on,btn){btn.disabled=true;try{const res=await call({action:'teacher_remark',class_id:c.id,student_id:r.id,week:FAIL_WEEK,tag:'',note:on?FAIL_NOTE:''});data.remarks=(data.remarks||[]).filter(x=>!(x.class_id===c.id&&x.student_id===r.id));data.remarks.push(...(res.remarks||[]));open.delete(r.id);render();status.textContent=on?`${r.name||r.id} 已標不及格，不再顯示。`:`${r.name||r.id} 已放回總表。`;}catch(e){status.textContent=e.message;btn.disabled=false;}}
 csvBtn.addEventListener('click',()=>{if(!data)return;const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
  const lines=[['班級','#','學號','姓名','產業線',...ATT_WEEKS.map(w=>`W${w} 課堂`),'出席週數','出席%','期中完成度/30','期中PDF/20','期中上台/50','期中/100','組','組碼','場次','選定','組分/50','期末上台/30','期末完成度/20','期末/100',`參考總分（出席${weights.att}/期中${weights.mid}/期末${weights.fin}）`].join(',')];
- for(const c of data.classes)for(const r of rowsFor(c))lines.push([c.name,r.n,r.id,r.name,r.ind,...r.att.map(a=>a.state),r.attN,r.attPct,r.comp.total*B_EACH,(r.sc.p[0]?P_EACH:0)+(r.sc.p[1]?P_EACH:0),r.sc.c??'',r.mid,r.team?.name||'',r.team?.code||'',r.stage?.label||'',r.pick?(COMPANY_NAME[r.pick]||r.pick):'',r.gsum,r.p.c??'',r.fcomp.total,r.fin,r.ref??''].map(q).join(','));
+ for(const c of data.classes)for(const r of rowsFor(c))lines.push([c.name,r.failed?'不及格':r.n,r.id,r.name,r.ind,...r.att.map(a=>a.state),r.attN,r.attPct,r.comp.total*B_EACH,(r.sc.p[0]?P_EACH:0)+(r.sc.p[1]?P_EACH:0),r.sc.c??'',r.mid,r.team?.name||'',r.team?.code||'',r.stage?.label||'',r.pick?(COMPANY_NAME[r.pick]||r.pick):'',r.gsum,r.p.c??'',r.fcomp.total,r.fin,r.failed?'不及格（老師定）':(r.ref??'')].map(q).join(','));
  const blob=new Blob(['﻿'+lines.join('\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='semester-summary-'+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);});
 reloadBtn.addEventListener('click',load);
 // 期中／期末評分表存了分數會廣播 sjl-remarks：總表跟著更新，不用自己按重新載入。
