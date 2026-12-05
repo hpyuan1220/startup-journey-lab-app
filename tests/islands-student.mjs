@@ -42,6 +42,7 @@ await p.evaluate(()=>[...document.querySelectorAll('#overlay .ui')].find(b=>/回
 ok('港口：顯示你的候選 2／2、「開箱：Owner」變主要按鈕、清單先列候選',await p.evaluate(()=>/你的候選（2／2）：Owner、Palona/.test(document.querySelector('#d-speech').textContent)&&[...document.querySelectorAll('#choices .ui.primary')].some(b=>/開箱：Owner/.test(b.textContent))&&/你的候選/.test(document.querySelector('.t-section').textContent)));
 await p.evaluate(()=>[...document.querySelectorAll('#choices .ui')].find(b=>/開箱：Owner/.test(b.textContent)).click());await p.waitForTimeout(300);
 ok('找島頁：三區十島、線索三句',await p.evaluate(()=>!document.querySelector('#view-find').hidden&&document.querySelectorAll('#find-map .island-btn').length===10&&document.querySelectorAll('#find-clues li').length===3));
+ok('找島頁：十座島都按得到（12/5 修：島 10 被第一版遺留的 disabled 鎖住，Alloy 永遠找不到）',await p.evaluate(()=>[...document.querySelectorAll('#find-map .island-btn')].every(b=>!b.disabled)&&[...document.querySelectorAll('#find-map .island-btn')].some(b=>/島 10 /.test(b.textContent))));
 await p.screenshot({path:'/tmp/islands-s1.png'});
 // 猜錯兩次 → 二選一
 await p.evaluate(()=>[...document.querySelectorAll('#find-map .island-btn')].find(b=>/島 2 /.test(b.textContent)).click());await p.waitForTimeout(1600);

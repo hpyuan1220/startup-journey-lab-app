@@ -203,7 +203,6 @@ function renderFind(){
   for(const i of ISLANDS.filter(x=>x.dir===d.id)){
    const ib=el('button','',r,'island-btn'+(b.wrong.includes(i.id)?' wrong':'')+(candidates.includes(i.id)?' candidate':''));ib.type='button';
    ib.append(i.name);el('small',i.hint,ib);
-   if(i.id===10){ib.disabled=true;}
    ib.addEventListener('click',()=>sailTo(i.id,()=>pickIsland(i.id)));
   }
  }
